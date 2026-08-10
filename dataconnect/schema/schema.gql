@@ -1,0 +1,44 @@
+type User @table {
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  photoUrl: String
+}
+
+type Workout @table {
+  user: User
+  workoutType: String!
+  durationMinutes: Int!
+  workoutDate: Date!
+  createdAt: Timestamp!
+  notes: String
+}
+
+type Exercise @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+  targetMuscles: String
+}
+
+type WorkoutExercise @table {
+  workout: Workout
+  exercise: Exercise
+  sets: Int!
+  reps: Int!
+  weight: Float!
+  createdAt: Timestamp!
+  notes: String
+}
+
+type Goal @table {
+  user: User
+  name: String!
+  targetValue: Float!
+  unit: String!
+  startDate: Date!
+  createdAt: Timestamp!
+  description: String
+  endDate: Date
+  achievedDate: Date
+}
